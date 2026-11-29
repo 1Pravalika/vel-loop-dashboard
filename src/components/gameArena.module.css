@@ -360,8 +360,278 @@
   }
 }
 
+.gameCard {
+  position: relative;
+  border-color: rgba(240, 194, 93, 0.13);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(240, 194, 93, 0.07), transparent 49%),
+    linear-gradient(145deg, rgba(39, 42, 59, 0.98), rgba(28, 30, 45, 0.99));
+  box-shadow: 0 18px 48px rgba(4, 5, 12, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.gameHeader {
+  padding: 23px 25px 0;
+}
+
+.gameHeader h2 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+
+.gameMark {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(240, 194, 93, 0.12), rgba(240, 194, 93, 0.035));
+  box-shadow: 0 5px 18px rgba(224, 179, 78, 0.08);
+}
+
+.startState,
+.resultState {
+  padding-top: 17px;
+  padding-bottom: 28px;
+}
+
+.previewGrid {
+  width: min(100%, 340px);
+  gap: 10px;
+  margin: 10px 0 19px;
+  perspective: 700px;
+}
+
+.previewCard {
+  min-height: 74px;
+  border-color: rgba(240, 194, 93, 0.19);
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(240, 194, 93, 0.09), transparent 75%),
+    linear-gradient(145deg, #303246, #222538);
+  box-shadow: 0 8px 18px rgba(5, 6, 12, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transform: rotateX(3deg);
+}
+
+.startState h3,
+.resultState h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.startState > p {
+  max-width: 390px;
+  font-size: 13px;
+}
+
+.ruleList {
+  width: min(100%, 390px);
+  gap: 11px;
+  margin: 21px 0;
+}
+
+.ruleList span {
+  gap: 10px;
+  font-size: 11px;
+}
+
+.playState {
+  padding: 20px 25px 25px;
+}
+
+.scoreBar {
+  min-height: 49px;
+  margin-bottom: 16px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 12px;
+}
+
+.scoreBar strong {
+  font-size: 18px;
+}
+
+.scoreActions {
+  gap: 15px;
+}
+
+.moves {
+  font-size: 11px;
+}
+
+.timer {
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid rgba(240, 194, 93, 0.15);
+  border-radius: 999px;
+  background: rgba(240, 194, 93, 0.055);
+  font-size: 11px;
+}
+
+.resetButton {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.board {
+  gap: 12px;
+  max-width: 600px;
+}
+
+.cardButton {
+  position: relative;
+  aspect-ratio: 1.15;
+  overflow: hidden;
+  border-color: rgba(240, 194, 93, 0.2);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(240, 194, 93, 0.11), transparent 62%),
+    linear-gradient(145deg, #34364b, #222538 80%);
+  box-shadow: 0 8px 18px rgba(3, 4, 10, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.065);
+  font-size: 25px;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.cardButton::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(240, 194, 93, 0.09);
+  border-radius: 10px;
+  content: "";
+  pointer-events: none;
+}
+
+.cardButton:hover:not(:disabled) {
+  transform: translateY(-3px) rotateX(2deg);
+  border-color: rgba(255, 220, 138, 0.68);
+  box-shadow: 0 12px 22px rgba(3, 4, 10, 0.28), 0 0 16px rgba(240, 194, 93, 0.08);
+}
+
+.cardButton.flipped {
+  border-color: rgba(255, 220, 138, 0.62);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(240, 194, 93, 0.17), transparent 67%),
+    linear-gradient(145deg, #3c3942, #282a3e);
+  box-shadow: 0 0 0 2px rgba(240, 194, 93, 0.055), 0 9px 18px rgba(3, 4, 10, 0.2);
+}
+
+.cardButton.matched {
+  border-color: rgba(136, 200, 162, 0.48);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(136, 200, 162, 0.17), transparent 67%),
+    linear-gradient(145deg, #2d473c, #222f34);
+  box-shadow: 0 0 20px rgba(136, 200, 162, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.playTip {
+  margin-top: 15px;
+  font-size: 11px;
+}
+
+.resultState {
+  padding-top: 34px;
+}
+
+.resultBadge {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 17px;
+  border-radius: 22px;
+}
+
+.resultStats {
+  width: min(100%, 470px);
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+
+.resultStats div {
+  gap: 7px;
+  padding: 15px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.resultStats span {
+  font-size: 10px;
+}
+
+.resultStats strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.resultState .playTip {
+  max-width: 420px;
+  margin: 11px 0 19px;
+}
+
+.resultActions {
+  gap: 10px;
+}
+
+.resultActions button {
+  min-height: 41px;
+}
+
+.backLink {
+  margin-top: 17px;
+  font-size: 11px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cardButton {
     transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .gameCard {
+    border-radius: 18px;
+  }
+
+  .gameHeader {
+    padding: 19px 17px 0;
+  }
+
+  .playState {
+    padding: 16px 14px 19px;
+  }
+
+  .scoreBar {
+    flex-wrap: wrap;
+    min-height: 46px;
+    padding: 7px 9px;
+  }
+
+  .scoreActions {
+    gap: 8px;
+  }
+
+  .timer {
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .board {
+    gap: 8px;
+  }
+
+  .cardButton {
+    aspect-ratio: 0.98;
+    border-radius: 12px;
+  }
+
+  .cardButton::before {
+    inset: 5px;
+    border-radius: 8px;
+  }
+
+  .cardButton svg {
+    width: 20px;
+    height: 20px;
   }
 }

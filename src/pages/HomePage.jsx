@@ -1,5 +1,4 @@
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Award,
@@ -14,8 +13,9 @@ import {
   Zap,
 } from "lucide-react";
 import { Link, useOutletContext } from "react-router-dom";
+import LevelBadge from "../components/LevelBadge.jsx";
 import XPBar from "../components/XPBar.jsx";
-import { getLevelInfo, formatNumber } from "../data/levels.js";
+import { formatNumber } from "../data/levels.js";
 import { formatReward, rewardForLevel } from "../data/rewards.js";
 import styles from "./home.module.css";
 import ui from "../styles/ui.module.css";
@@ -40,24 +40,21 @@ export default function HomePage() {
     <div className={ui.page}>
       <div className={styles.welcomeRow}>
         <div>
-          <span className={ui.eyebrow}>YOUR REWARDS JOURNEY</span>
+          <span className={ui.eyebrow}>YOUR REWARDS JOURNEY · DEMO</span>
           <h1>Good to see you, {data.profile.displayName.split(" ")[0]}.</h1>
-          <p>Small steps add up. Here’s where your progress stands today.</p>
+          <p>Your progress is adding up. Here’s your rewards journey at a glance.</p>
         </div>
-        <span className={styles.welcomeIcon}><Sparkles size={19} /></span>
+        <span className={styles.welcomeIcon}><Sparkles size={19} /><span>YOUR DASHBOARD</span></span>
       </div>
 
       <section className={styles.heroGrid}>
         <article className={`${ui.card} ${styles.levelHero}`}>
           <div className={styles.heroTop}>
-            <div className={styles.levelBadge}>
-              <Award size={25} strokeWidth={1.5} />
-              <span>LVL</span>
-            </div>
+            <LevelBadge level={levelInfo.current} state="current" size="large" />
             <div className={styles.heroLevel}>
-              <span className={ui.eyebrow}>CURRENT LEVEL · DEMO</span>
-              <h2>Level {String(levelInfo.current.number).padStart(2, "0")}</h2>
-              <p>{levelInfo.current.title} badge · {levelInfo.current.badge}</p>
+              <span className={ui.eyebrow}>YOUR CURRENT LEVEL</span>
+              <h2>{levelInfo.current.title}</h2>
+              <p>Level {String(levelInfo.current.number).padStart(2, "0")} · {levelInfo.current.badge} badge</p>
             </div>
             <div className={styles.xpTotal}>
               <strong>{formatNumber(data.xp)}</strong>

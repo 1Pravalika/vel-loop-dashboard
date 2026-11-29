@@ -1,0 +1,167 @@
+.badge {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  border: 1px solid rgba(236, 199, 110, 0.52);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 227, 160, 0.18), transparent 49%),
+    linear-gradient(145deg, #343246, #222436 76%);
+  color: #f0d283;
+  box-shadow:
+    inset 0 0 0 3px rgba(245, 207, 121, 0.07),
+    0 9px 24px rgba(3, 4, 10, 0.24);
+}
+
+.badge::before {
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(236, 199, 110, 0.21);
+  border-radius: 17px;
+  content: "";
+  pointer-events: none;
+}
+
+.emblem {
+  display: grid;
+  place-items: center;
+}
+
+.emblem svg {
+  width: 58%;
+  height: 58%;
+  stroke-width: 1.65;
+  filter: drop-shadow(0 2px 6px rgba(235, 190, 79, 0.25));
+}
+
+.level {
+  color: #e4c879;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  line-height: 1;
+}
+
+.current {
+  border-color: rgba(255, 221, 143, 0.82);
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 226, 158, 0.3), transparent 52%),
+    linear-gradient(145deg, #55462d, #29283a 74%);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 222, 147, 0.1),
+    0 0 28px rgba(222, 174, 76, 0.16),
+    0 9px 24px rgba(3, 4, 10, 0.24);
+}
+
+.complete {
+  border-color: rgba(135, 205, 166, 0.4);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(140, 211, 171, 0.14), transparent 52%),
+    linear-gradient(145deg, #2c4039, #222b35 75%);
+  color: #9bd5b2;
+}
+
+.complete::before {
+  border-color: rgba(143, 206, 169, 0.2);
+}
+
+.complete .level {
+  color: #a4d6b7;
+}
+
+.next {
+  border-color: rgba(192, 169, 229, 0.47);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(192, 169, 229, 0.17), transparent 52%),
+    linear-gradient(145deg, #393247, #242538 75%);
+  color: #c8b3e8;
+}
+
+.next::before {
+  border-color: rgba(192, 169, 229, 0.2);
+}
+
+.next .level {
+  color: #c4b0e2;
+}
+
+.locked {
+  border-color: rgba(170, 174, 195, 0.2);
+  background: linear-gradient(145deg, #2a2c3b, #212333 75%);
+  color: #9b9fb2;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.018);
+}
+
+.locked::before {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.locked .level {
+  color: #9296a9;
+}
+
+.large {
+  width: 92px;
+  height: 98px;
+  border-radius: 27px;
+}
+
+.large::before {
+  inset: 6px;
+  border-radius: 21px;
+}
+
+.large .emblem {
+  width: 48px;
+  height: 48px;
+}
+
+.large .level {
+  font-size: 8px;
+}
+
+.medium {
+  width: 57px;
+  height: 61px;
+  border-radius: 17px;
+}
+
+.medium::before {
+  inset: 4px;
+  border-radius: 12px;
+}
+
+.medium .emblem {
+  width: 30px;
+  height: 30px;
+}
+
+.small {
+  width: 48px;
+  height: 51px;
+  gap: 2px;
+  border-radius: 15px;
+}
+
+.small::before {
+  inset: 3px;
+  border-radius: 10px;
+}
+
+.small .emblem {
+  width: 25px;
+  height: 25px;
+}
+
+.small .level {
+  font-size: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    scroll-behavior: auto;
+  }
+}

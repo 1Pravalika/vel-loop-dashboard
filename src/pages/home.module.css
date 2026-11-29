@@ -66,29 +66,6 @@
   gap: 17px;
 }
 
-.levelBadge {
-  position: relative;
-  display: grid;
-  width: 65px;
-  height: 70px;
-  flex: 0 0 auto;
-  align-content: center;
-  justify-items: center;
-  gap: 2px;
-  border: 1px solid rgba(239, 199, 98, 0.63);
-  border-radius: 21px 21px 19px 19px;
-  background: linear-gradient(145deg, rgba(239, 199, 98, 0.18), rgba(239, 199, 98, 0.035));
-  color: #f3d17b;
-  box-shadow: inset 0 0 18px rgba(239, 199, 98, 0.055), 0 0 28px rgba(230, 184, 86, 0.08);
-}
-
-.levelBadge span {
-  color: #f3d17b;
-  font-size: 8px;
-  font-weight: 750;
-  letter-spacing: 0.1em;
-}
-
 .heroLevel {
   min-width: 0;
 }
@@ -515,12 +492,6 @@
     gap: 12px;
   }
 
-  .levelBadge {
-    width: 55px;
-    height: 59px;
-    border-radius: 18px;
-  }
-
   .heroLevel h2 {
     font-size: 20px;
   }
@@ -592,5 +563,491 @@
 @media (prefers-reduced-motion: reduce) {
   .loadingCard {
     animation: none;
+  }
+}
+
+.welcomeRow {
+  min-height: 78px;
+}
+
+.welcomeRow h1 {
+  margin: 9px 0 7px;
+  font-size: clamp(29px, 3.8vw, 42px);
+  letter-spacing: -0.05em;
+}
+
+.welcomeRow p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.welcomeIcon {
+  width: auto;
+  min-height: 42px;
+  grid-auto-flow: column;
+  gap: 9px;
+  padding: 0 13px;
+  border-color: rgba(240, 194, 93, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(240, 194, 93, 0.09), rgba(240, 194, 93, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.welcomeIcon span {
+  color: #d7c58d;
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.heroGrid {
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.82fr);
+  gap: 18px;
+}
+
+.levelHero {
+  display: flex;
+  min-height: 286px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+  border-color: rgba(240, 194, 93, 0.18);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 9% 0%, rgba(245, 200, 104, 0.2), transparent 43%),
+    radial-gradient(ellipse at 100% 100%, rgba(112, 122, 176, 0.16), transparent 51%),
+    linear-gradient(135deg, #303146 0%, #25273b 58%, #202235 100%);
+  box-shadow: 0 22px 54px rgba(4, 5, 13, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.levelHero::before {
+  position: absolute;
+  top: 21px;
+  right: 24px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e9c66e;
+  box-shadow: 0 0 16px rgba(233, 198, 110, 0.65);
+  content: "";
+}
+
+.levelHero::after {
+  right: -70px;
+  bottom: -155px;
+  width: 335px;
+  height: 335px;
+  border-color: rgba(240, 194, 93, 0.085);
+  box-shadow: 0 0 0 25px rgba(240, 194, 93, 0.02), 0 0 0 54px rgba(240, 194, 93, 0.012);
+}
+
+.heroTop {
+  position: relative;
+  z-index: 1;
+  gap: 20px;
+}
+
+.heroLevel h2 {
+  margin: 7px 0 4px;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.heroLevel p {
+  font-size: 11px;
+}
+
+.xpTotal {
+  align-self: center;
+}
+
+.xpTotal strong {
+  color: #f2d483;
+  font-size: 29px;
+  letter-spacing: -0.03em;
+}
+
+.xpTotal span {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.heroProgress {
+  position: relative;
+  z-index: 1;
+  margin: 28px 0 18px;
+}
+
+.levelFooter {
+  z-index: 1;
+  padding-top: 16px;
+}
+
+.levelFooter > span {
+  font-size: 11px;
+}
+
+.nextReward {
+  min-height: 286px;
+  justify-content: flex-start;
+  padding: 23px;
+  border-color: rgba(185, 162, 225, 0.15);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 14%, rgba(190, 166, 229, 0.16), transparent 47%),
+    radial-gradient(ellipse at 0% 100%, rgba(240, 194, 93, 0.055), transparent 48%),
+    linear-gradient(145deg, #2b2d42, #202235);
+  box-shadow: 0 20px 46px rgba(4, 5, 13, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.lockIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: rgba(187, 162, 222, 0.09);
+}
+
+.levelPill {
+  margin-top: 20px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(240, 194, 93, 0.045);
+  font-size: 9px;
+}
+
+.nextReward h2 {
+  margin: 13px 0 6px;
+  font-size: clamp(20px, 2.2vw, 25px);
+}
+
+.nextReward p {
+  font-size: 11px;
+}
+
+.rewardProgress {
+  padding-top: 19px;
+}
+
+.statsGrid {
+  gap: 14px;
+}
+
+.statCard {
+  position: relative;
+  min-height: 114px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 13px;
+  padding: 19px;
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.075);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(240, 194, 93, 0.055), transparent 58%),
+    linear-gradient(145deg, rgba(39, 42, 59, 0.96), rgba(30, 32, 48, 0.98));
+  box-shadow: 0 14px 34px rgba(4, 5, 12, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.statCard:nth-child(2) {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(188, 163, 225, 0.09), transparent 58%),
+    linear-gradient(145deg, rgba(39, 42, 59, 0.96), rgba(30, 32, 48, 0.98));
+}
+
+.statCard:nth-child(3) {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(136, 200, 162, 0.075), transparent 58%),
+    linear-gradient(145deg, rgba(39, 42, 59, 0.96), rgba(30, 32, 48, 0.98));
+}
+
+.statIcon {
+  width: 42px;
+  height: 42px;
+  grid-row: 1 / span 3;
+  border-radius: 14px;
+}
+
+.statLabel {
+  align-self: end;
+  font-size: 10px;
+}
+
+.statCard strong {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+
+.statCaption {
+  font-size: 9px;
+}
+
+.lowerGrid {
+  gap: 17px;
+}
+
+.activityCard,
+.actionsCard {
+  min-height: 280px;
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, 0.025), transparent 52%),
+    linear-gradient(145deg, rgba(39, 42, 59, 0.95), rgba(30, 32, 48, 0.97));
+}
+
+.activityCard,
+.actionsCard {
+  padding: 23px;
+}
+
+.activityCard .sectionTitle,
+.actionsCard .sectionTitle {
+  margin-bottom: 17px;
+  font-size: 15px;
+}
+
+.activityItem {
+  gap: 13px;
+  padding: 14px 0;
+}
+
+.activityIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.activityText strong {
+  font-size: 11px;
+}
+
+.activityText small {
+  font-size: 9px;
+}
+
+.xpEarned {
+  padding: 6px 9px;
+  border: 1px solid rgba(136, 200, 162, 0.15);
+  border-radius: 999px;
+  background: rgba(136, 200, 162, 0.045);
+  font-size: 9px;
+}
+
+.quickLinks {
+  gap: 4px;
+}
+
+.quickLink {
+  grid-template-columns: 38px minmax(0, 1fr) 16px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.quickLink:last-child {
+  border-bottom: 0;
+}
+
+.quickIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.quickLink strong {
+  font-size: 11px;
+}
+
+.quickLink small {
+  font-size: 9px;
+}
+
+.quickLink > svg {
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.quickLink:hover > svg {
+  color: #f0d17e;
+  transform: translateX(3px);
+}
+
+.playBanner {
+  margin-top: 13px;
+  padding: 13px;
+  border-color: rgba(240, 194, 93, 0.19);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(240, 194, 93, 0.09), transparent 69%),
+    rgba(240, 194, 93, 0.035);
+}
+
+.playBanner > div {
+  gap: 11px;
+}
+
+.playBanner strong {
+  font-size: 10px;
+}
+
+.playBanner small {
+  font-size: 9px;
+}
+
+.playBanner > a {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: rgba(240, 194, 93, 0.06);
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.playBanner > a:hover {
+  transform: translateX(2px);
+  background: rgba(240, 194, 93, 0.12);
+}
+
+.demoNote {
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.022);
+}
+
+.demoNote > span,
+.demoNote p {
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .levelHero {
+    min-height: 270px;
+  }
+
+  .nextReward {
+    min-height: 250px;
+  }
+
+  .lowerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcomeRow {
+    align-items: flex-start;
+  }
+
+  .welcomeRow h1 {
+    max-width: 360px;
+    margin-top: 8px;
+    font-size: clamp(28px, 8vw, 35px);
+  }
+
+  .welcomeRow p {
+    max-width: 320px;
+    font-size: 12px;
+  }
+
+  .welcomeIcon {
+    width: 39px;
+    min-height: 39px;
+    gap: 0;
+    padding: 0;
+    border-radius: 13px;
+  }
+
+  .welcomeIcon span {
+    display: none;
+  }
+
+  .levelHero {
+    min-height: 0;
+    padding: 21px 18px;
+    border-radius: 19px;
+  }
+
+  .heroTop {
+    gap: 12px;
+  }
+
+  .heroLevel h2 {
+    font-size: 22px;
+  }
+
+  .heroLevel p {
+    font-size: 9px;
+  }
+
+  .xpTotal strong {
+    font-size: 20px;
+  }
+
+  .heroProgress {
+    margin: 23px 0 17px;
+  }
+
+  .levelFooter {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nextReward {
+    min-height: 250px;
+    padding: 19px;
+    border-radius: 19px;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .statCard {
+    min-height: 88px;
+    grid-template-columns: 39px minmax(0, 1fr);
+    padding: 13px 15px;
+  }
+
+  .statIcon {
+    width: 37px;
+    height: 37px;
+    grid-row: 1 / span 3;
+  }
+
+  .statCard strong {
+    font-size: 20px;
+  }
+
+  .activityCard,
+  .actionsCard {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .activityCard .sectionTitle,
+  .actionsCard .sectionTitle {
+    font-size: 14px;
+  }
+
+  .activityItem {
+    gap: 9px;
+  }
+
+  .activityText small {
+    font-size: 8px;
+  }
+
+  .xpEarned {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quickLink > svg,
+  .playBanner > a {
+    transition: none;
   }
 }

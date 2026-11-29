@@ -126,3 +126,143 @@
     order: 2;
   }
 }
+
+.gameHeading {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 26px;
+  border: 1px solid rgba(240, 194, 93, 0.12);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 93% 0%, rgba(185, 162, 225, 0.16), transparent 45%),
+    radial-gradient(ellipse at 0% 100%, rgba(240, 194, 93, 0.09), transparent 43%),
+    linear-gradient(145deg, rgba(41, 43, 61, 0.92), rgba(30, 32, 48, 0.92));
+}
+
+.gameHeading::after {
+  position: absolute;
+  top: -72px;
+  right: 15%;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(240, 194, 93, 0.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(240, 194, 93, 0.015), 0 0 0 42px rgba(240, 194, 93, 0.01);
+  content: "";
+  pointer-events: none;
+}
+
+.backLink,
+.gameHeading > .eyebrow,
+.gameHeading h1,
+.gameHeading > p,
+.quickStats {
+  position: relative;
+  z-index: 1;
+}
+
+.backLink {
+  margin-bottom: 22px;
+  font-size: 11px;
+}
+
+.gameHeading h1 {
+  margin: 8px 0;
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.gameHeading > p {
+  max-width: 610px;
+  font-size: 13px;
+}
+
+.quickStats {
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.quickStats span {
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 10px;
+}
+
+.gameLayout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.65fr);
+  gap: 18px;
+}
+
+.gameAside {
+  padding: 23px;
+  border-color: rgba(255, 255, 255, 0.085);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(185, 162, 225, 0.075), transparent 52%),
+    linear-gradient(145deg, rgba(39, 42, 59, 0.95), rgba(30, 32, 48, 0.97));
+}
+
+.gameAside h2 {
+  margin: 8px 0 17px;
+  font-size: 18px;
+}
+
+.gameAside ol {
+  gap: 14px;
+  padding-left: 19px;
+  font-size: 11px;
+}
+
+.rewardRules {
+  gap: 9px;
+  margin-top: 21px;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(240, 194, 93, 0.045);
+}
+
+.rewardRules strong {
+  font-size: 10px;
+}
+
+.rewardRules span {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gameAside > p {
+  margin-top: 15px;
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .gameHeading {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gameHeading {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .gameHeading h1 {
+    font-size: 32px;
+  }
+
+  .gameHeading > p {
+    font-size: 12px;
+  }
+
+  .quickStats {
+    gap: 6px;
+  }
+
+  .quickStats span {
+    font-size: 9px;
+  }
+
+  .gameAside {
+    padding: 18px;
+  }
+}

@@ -166,3 +166,141 @@
     transition: none;
   }
 }
+
+.roadmap {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.level {
+  position: relative;
+  display: flex;
+  min-height: 178px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 15px;
+  border-color: rgba(255, 255, 255, 0.075);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, 0.035), transparent 58%),
+    linear-gradient(145deg, rgba(42, 44, 62, 0.74), rgba(31, 33, 49, 0.74));
+}
+
+.level:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 194, 93, 0.43);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(240, 194, 93, 0.07), transparent 58%),
+    linear-gradient(145deg, rgba(48, 47, 62, 0.96), rgba(32, 34, 50, 0.96));
+}
+
+.level:focus-visible {
+  outline: 2px solid #f1d27e;
+  outline-offset: 3px;
+}
+
+.current {
+  border-color: rgba(240, 194, 93, 0.48);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(240, 194, 93, 0.12), transparent 62%),
+    linear-gradient(145deg, rgba(61, 52, 48, 0.95), rgba(35, 36, 52, 0.95));
+  box-shadow: inset 0 0 0 1px rgba(240, 194, 93, 0.09), 0 10px 24px rgba(5, 6, 12, 0.14);
+}
+
+.next {
+  border-color: rgba(190, 169, 226, 0.25);
+}
+
+.levelText {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+}
+
+.levelMeta {
+  display: flex;
+  min-height: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #a4a7b9;
+  font-size: 8px;
+}
+
+.youAreHere,
+.nextLabel {
+  padding: 3px 6px;
+  border: 1px solid rgba(240, 194, 93, 0.21);
+  border-radius: 999px;
+  background: rgba(240, 194, 93, 0.08);
+  color: #f0d283;
+  font-size: 7px;
+  letter-spacing: 0.07em;
+}
+
+.nextLabel {
+  border-color: rgba(190, 169, 226, 0.22);
+  background: rgba(190, 169, 226, 0.08);
+  color: #c7b3e8;
+}
+
+.levelText strong {
+  color: #f0f0f5;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.rewardText {
+  color: #a2a5b6;
+  font-size: 10px;
+}
+
+.stateText {
+  margin-top: auto;
+  padding-top: 9px;
+  color: #8f93a5;
+  font-size: 9px;
+}
+
+.current .stateText,
+.next .stateText {
+  color: #e8c66f;
+}
+
+.complete .stateText {
+  color: #91cba5;
+}
+
+.disclaimer {
+  grid-column: 1 / -1;
+  font-size: 10px;
+}
+
+@media (max-width: 1050px) {
+  .roadmap {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .roadmap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .level {
+    min-height: 162px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .roadmap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .disclaimer {
+    grid-column: 1 / -1;
+  }
+}

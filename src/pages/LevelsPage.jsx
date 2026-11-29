@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Link, useOutletContext } from "react-router-dom";
 import GameArena from "../components/GameArena.jsx";
+import LevelBadge from "../components/LevelBadge.jsx";
 import LevelRoadmap from "../components/LevelRoadmap.jsx";
 import Modal from "../components/Modal.jsx";
 import XPBar from "../components/XPBar.jsx";
@@ -77,11 +78,11 @@ export default function LevelsPage() {
 
   return (
     <div className={ui.page}>
-      <div className={ui.pageHeading}>
+      <div className={`${ui.pageHeading} ${styles.pageHeading}`}>
         <div>
-          <span className={ui.eyebrow}>LEVEL-UP CENTER · DEMO</span>
-          <h1>Your next milestone starts here</h1>
-          <p>See your progress, preview what’s ahead and find a way to earn your next XP.</p>
+          <span className={ui.eyebrow}>YOUR JOURNEY · LEVEL-UP CENTER</span>
+          <h1>Your next chapter starts here</h1>
+          <p>Build your momentum, collect milestone badges, and discover the rewards waiting at every level.</p>
         </div>
         <button className={ui.quietButton} onClick={() => showNotice("XP and rewards on this page are illustrative demo configuration.")} aria-label="About levels"><CircleHelp size={15} /> About levels</button>
       </div>
@@ -89,11 +90,11 @@ export default function LevelsPage() {
       <section className={styles.levelHeroGrid}>
         <article className={`${ui.card} ${styles.levelHero}`}>
           <div className={styles.heroLead}>
-            <div className={styles.heroMedal}><Award size={32} /><span>{String(levelInfo.current.number).padStart(2, "0")}</span></div>
+            <LevelBadge level={levelInfo.current} state="current" size="large" />
             <div>
               <span className={ui.eyebrow}>YOU ARE HERE · LEVEL {String(levelInfo.current.number).padStart(2, "0")}</span>
               <h2>{levelInfo.current.title}</h2>
-              <p>{levelInfo.current.badge} badge · current demo level</p>
+              <p>{levelInfo.current.badge} badge <span className={styles.badgeStatus}>CURRENT RANK</span></p>
             </div>
           </div>
           <div className={styles.heroXP}>
@@ -264,7 +265,11 @@ export default function LevelsPage() {
         return (
           <Modal title={`Level ${String(selectedLevel.number).padStart(2, "0")}`} onClose={() => setSelectedLevel(null)}>
             <div className={styles.levelDetails}>
-              <span className={styles.detailBadge}><Award size={24} /></span>
+              <LevelBadge
+                level={selectedLevel}
+                state={isCurrent ? "current" : isCompleted ? "complete" : "locked"}
+                size="large"
+              />
               <strong>{selectedLevel.title}</strong>
               <span className={ui.muted}>{selectedLevel.badge} badge · {formatNumber(selectedLevel.minXP)} XP milestone</span>
               <div className={styles.detailReward}><span>Configured demo reward</span><strong>{formatReward(reward)}</strong></div>
