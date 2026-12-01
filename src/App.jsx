@@ -23,6 +23,7 @@ export default function App() {
           <Route path="rewards" element={<RewardsPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="levels" element={<LevelsPage />} />
+          <Route path="Lvl-Dashboard" element={<LevelsPage />} />
           <Route path="game" element={<GamePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>

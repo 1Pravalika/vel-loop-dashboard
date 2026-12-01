@@ -26,6 +26,11 @@
   background: rgba(240, 194, 93, 0.045);
 }
 
+.level:hover > span:first-child {
+  filter: brightness(1.13);
+  transform: translateY(-2px) rotate(2deg);
+}
+
 .marker {
   display: grid;
   width: 34px;
@@ -168,23 +173,34 @@
 }
 
 .roadmap {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
 .level {
   position: relative;
   display: flex;
-  min-height: 178px;
+  min-height: 194px;
   flex-direction: column;
   align-items: flex-start;
-  gap: 13px;
-  padding: 15px;
+  gap: 14px;
+  padding: 16px;
   border-color: rgba(255, 255, 255, 0.075);
   border-radius: 17px;
   background:
     radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, 0.035), transparent 58%),
     linear-gradient(145deg, rgba(42, 44, 62, 0.74), rgba(31, 33, 49, 0.74));
+}
+
+.level::before {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 34px;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, rgba(183, 190, 213, 0.46), transparent);
+  content: "";
 }
 
 .level:hover {
@@ -208,8 +224,32 @@
   box-shadow: inset 0 0 0 1px rgba(240, 194, 93, 0.09), 0 10px 24px rgba(5, 6, 12, 0.14);
 }
 
+.current::before {
+  width: 52px;
+  background: linear-gradient(90deg, transparent, #f3d37e, transparent);
+  box-shadow: 0 0 12px rgba(243, 211, 126, 0.48);
+}
+
+.complete {
+  border-color: rgba(130, 200, 157, 0.17);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(117, 196, 146, 0.07), transparent 62%),
+    linear-gradient(145deg, rgba(39, 51, 53, 0.82), rgba(31, 33, 49, 0.82));
+}
+
+.complete::before {
+  background: linear-gradient(90deg, transparent, rgba(146, 218, 172, 0.64), transparent);
+}
+
 .next {
   border-color: rgba(190, 169, 226, 0.25);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(166, 137, 219, 0.09), transparent 62%),
+    linear-gradient(145deg, rgba(45, 40, 62, 0.88), rgba(31, 33, 49, 0.84));
+}
+
+.next::before {
+  background: linear-gradient(90deg, transparent, rgba(191, 170, 231, 0.6), transparent);
 }
 
 .levelText {
@@ -279,7 +319,13 @@
 
 @media (max-width: 1050px) {
   .roadmap {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .roadmap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -290,7 +336,7 @@
   }
 
   .level {
-    min-height: 162px;
+    min-height: 184px;
     padding: 12px;
   }
 }

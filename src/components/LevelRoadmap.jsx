@@ -1,6 +1,6 @@
 import { LEVELS } from "../data/levels.js";
 import { rewardForLevel, formatReward } from "../data/rewards.js";
-import LevelBadge from "./LevelBadge.jsx";
+import PremiumLevelBadge from "./PremiumLevelBadge.jsx";
 import styles from "./levelRoadmap.module.css";
 import ui from "../styles/ui.module.css";
 
@@ -21,7 +21,7 @@ export default function LevelRoadmap({ currentLevel, onSelect, compact = false }
             aria-current={isCurrent ? "step" : undefined}
             aria-label={`Level ${level.number}, ${level.title}, ${state}`}
           >
-            <LevelBadge level={level} state={state} size="small" />
+            <PremiumLevelBadge level={level} state={state} size="small" />
             <span className={styles.levelText}>
               <span className={styles.levelMeta}>
                 MILESTONE

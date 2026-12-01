@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Link, useOutletContext } from "react-router-dom";
 import GameArena from "../components/GameArena.jsx";
-import LevelBadge from "../components/LevelBadge.jsx";
+import PremiumLevelBadge from "../components/PremiumLevelBadge.jsx";
 import LevelRoadmap from "../components/LevelRoadmap.jsx";
 import Modal from "../components/Modal.jsx";
 import XPBar from "../components/XPBar.jsx";
@@ -77,12 +77,12 @@ export default function LevelsPage() {
   }
 
   return (
-    <div className={ui.page}>
+    <div className={`${ui.page} ${styles.levelPage}`}>
       <div className={`${ui.pageHeading} ${styles.pageHeading}`}>
         <div>
           <span className={ui.eyebrow}>YOUR JOURNEY · LEVEL-UP CENTER</span>
-          <h1>Your next chapter starts here</h1>
-          <p>Build your momentum, collect milestone badges, and discover the rewards waiting at every level.</p>
+          <h1>Level up your rewards</h1>
+          <p>Keep earning XP, unlock new levels, and discover the rewards waiting at every milestone.</p>
         </div>
         <button className={ui.quietButton} onClick={() => showNotice("XP and rewards on this page are illustrative demo configuration.")} aria-label="About levels"><CircleHelp size={15} /> About levels</button>
       </div>
@@ -90,7 +90,7 @@ export default function LevelsPage() {
       <section className={styles.levelHeroGrid}>
         <article className={`${ui.card} ${styles.levelHero}`}>
           <div className={styles.heroLead}>
-            <LevelBadge level={levelInfo.current} state="current" size="large" />
+            <PremiumLevelBadge level={levelInfo.current} state="current" size="large" />
             <div>
               <span className={ui.eyebrow}>YOU ARE HERE · LEVEL {String(levelInfo.current.number).padStart(2, "0")}</span>
               <h2>{levelInfo.current.title}</h2>
@@ -110,7 +110,16 @@ export default function LevelsPage() {
 
         <article className={`${ui.card} ${styles.nextCard}`}>
           <div className={styles.nextCardTop}>
-            <span className={ui.eyebrow}>NEXT LEVEL REWARD</span>
+            <span className={styles.rewardHeaderLabel}>
+              <span className={ui.eyebrow}>NEXT LEVEL REWARD</span>
+              <button
+                className={styles.rewardInfo}
+                onClick={() => showNotice(`The Level ${nextReward?.level ?? "next"} reward is shown from the current demo configuration. It is illustrative, not an official VELOOP reward.`)}
+                aria-label="About the next-level reward"
+              >
+                <CircleHelp size={14} />
+              </button>
+            </span>
             <span className={styles.lockMark}><LockKeyhole size={16} /></span>
           </div>
           {nextReward ? (
@@ -134,37 +143,38 @@ export default function LevelsPage() {
         </article>
       </section>
 
-      <section className={`${ui.card} ${ui.cardPad}`}>
+      <section className={`${ui.card} ${ui.cardPad} ${styles.roadmapPanel}`}>
         <div className={styles.sectionHeading}>
           <div><span className={ui.eyebrow}>YOUR PATH FORWARD</span><h2>Level progression roadmap</h2></div>
           <span className={styles.roadmapHint}>Select any level for details <ChevronRight size={13} /></span>
         </div>
         <LevelRoadmap currentLevel={levelInfo.current} onSelect={setSelectedLevel} />
-        <div className={styles.roadmapRewards}>
-          <div className={styles.sectionHeading}>
-            <div><span className={ui.eyebrow}>MILESTONES AHEAD</span><h2>Reward roadmap</h2></div>
-            <Link to="/rewards" className={ui.textLink}>All rewards <ArrowRight size={13} /></Link>
-          </div>
-          <div className={styles.rewardRoadmap}>
-            {[
-              levelInfo.current.number - 1,
-              levelInfo.current.number,
-              levelInfo.current.number + 1,
-            ]
-              .filter((number) => number > 0)
-              .map((number) => {
-                const reward = rewardForLevel(number);
-                if (!reward) return null;
-                const unlocked = levelInfo.current.number >= number;
-                return (
-                  <div className={`${styles.rewardStop}${unlocked ? ` ${styles.rewardUnlocked}` : ""}`} key={reward.id}>
-                    <span className={styles.rewardStopIcon}>{unlocked ? <Award size={16} /> : <LockKeyhole size={15} />}</span>
-                    <span><small>LEVEL {String(number).padStart(2, "0")}</small><strong>{reward.name}</strong><em>{formatReward(reward)}</em></span>
-                    <span className={styles.stopStatus}>{unlocked ? "Unlocked" : "Next"}</span>
-                  </div>
-                );
-              })}
-          </div>
+      </section>
+
+      <section className={`${ui.card} ${ui.cardPad} ${styles.roadmapRewards}`}>
+        <div className={styles.sectionHeading}>
+          <div><span className={ui.eyebrow}>MILESTONES AHEAD</span><h2>Reward roadmap</h2></div>
+          <Link to="/rewards" className={ui.textLink}>All rewards <ArrowRight size={13} /></Link>
+        </div>
+        <div className={styles.rewardRoadmap}>
+          {[
+            levelInfo.current.number - 1,
+            levelInfo.current.number,
+            levelInfo.current.number + 1,
+          ]
+            .filter((number) => number > 0)
+            .map((number) => {
+              const reward = rewardForLevel(number);
+              if (!reward) return null;
+              const unlocked = levelInfo.current.number >= number;
+              return (
+                <div className={`${styles.rewardStop}${unlocked ? ` ${styles.rewardUnlocked}` : ""}`} key={reward.id}>
+                  <span className={styles.rewardStopIcon}>{unlocked ? <Award size={16} /> : <LockKeyhole size={15} />}</span>
+                  <span><small>LEVEL {String(number).padStart(2, "0")}</small><strong>{reward.name}</strong><em>{formatReward(reward)}</em></span>
+                  <span className={styles.stopStatus}>{unlocked ? "Unlocked" : "Next"}</span>
+                </div>
+              );
+            })}
         </div>
       </section>
 
@@ -265,7 +275,7 @@ export default function LevelsPage() {
         return (
           <Modal title={`Level ${String(selectedLevel.number).padStart(2, "0")}`} onClose={() => setSelectedLevel(null)}>
             <div className={styles.levelDetails}>
-              <LevelBadge
+              <PremiumLevelBadge
                 level={selectedLevel}
                 state={isCurrent ? "current" : isCompleted ? "complete" : "locked"}
                 size="large"

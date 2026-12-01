@@ -18,6 +18,12 @@ import ui from "../styles/ui.module.css";
 const ROUND_SECONDS = 60;
 const PAIR_COUNT = 6;
 
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
 const SYMBOLS = [
   { id: "coin", label: "coin", Icon: Coins },
   { id: "gem", label: "gem", Icon: Gem },
@@ -195,7 +201,7 @@ export default function GameArena({ onComplete }) {
             <span>Pairs <strong>{matchedPairs}<small> / {PAIR_COUNT}</small></strong></span>
             <span className={styles.scoreActions}>
               <span className={styles.moves}>Moves <strong>{moves}</strong></span>
-              <span className={styles.timer}><Clock3 size={15} /> 00:{String(seconds).padStart(2, "0")}</span>
+              <span className={styles.timer}><Clock3 size={15} /> {formatTime(seconds)}</span>
               <button className={styles.resetButton} onClick={resetGame}><RotateCcw size={12} /> Reset</button>
             </span>
           </div>

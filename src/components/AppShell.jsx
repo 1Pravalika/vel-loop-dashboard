@@ -36,6 +36,7 @@ const pageTitles = {
   "/rewards": "Rewards",
   "/profile": "Profile",
   "/levels": "Level-up center",
+  "/Lvl-Dashboard": "Level-up center",
   "/game": "Reward Match",
 };
 
